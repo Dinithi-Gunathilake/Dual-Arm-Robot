@@ -1,0 +1,60 @@
+# =============================================================================
+# camera_calibration.yaml
+# Intrinsic parameters for the Webots overhead camera.
+#
+# Camera spec (dual_arm_world.wbt):
+#   - Resolution : 1280 × 720
+#   - FoV (H)   : 1.3963 rad (~80°)
+#   - Mounted   : 2.5 m above arena floor, pointing straight down
+#
+# fx = (width / 2) / tan(FoV_H / 2)
+#    = (1280 / 2) / tan(1.3963 / 2)
+#    = 640 / tan(0.6982)
+#    ≈ 640 / 0.8415
+#    ≈ 760.5
+#
+# fy = fx * (height / width) aspect correction (square pixels in Webots)
+#    ≈ 760.5
+#
+# cx = width  / 2 = 640
+# cy = height / 2 = 360
+#
+# Distortion: Webots cameras are ideal (no lens distortion) → all zeros.
+# =============================================================================
+
+image_width:  1280
+image_height: 720
+
+camera_name: overhead_camera
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [760.5,   0.0, 640.0,
+           0.0, 760.5, 360.0,
+           0.0,   0.0,   1.0]
+
+distortion_model: plumb_bob
+distortion_coefficients:
+  rows: 1
+  cols: 5
+  data: [0.0, 0.0, 0.0, 0.0, 0.0]
+
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1.0, 0.0, 0.0,
+         0.0, 1.0, 0.0,
+         0.0, 0.0, 1.0]
+
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [760.5,   0.0, 640.0, 0.0,
+           0.0, 760.5, 360.0, 0.0,
+           0.0,   0.0,   1.0, 0.0]
+
+# Physical scale: pixels per metre at ground plane (height = 2.5 m)
+# scale_px_per_m = fx / height_m = 760.5 / 2.5 ≈ 304.2 px/m
+ground_plane_height_m: 2.5
+px_per_metre: 304.2
+

@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ur5e_webots_macro.urdf.xacro
+  UR5e kinematic/inertial description + ros2_control hardware interface
+  for webots_ros2_control::Ros2ControlSystem.
+
+  Parameters:
+    name        : logical arm name ("arm_a" or "arm_b")
+    prefix      : TF prefix, should end with _ (e.g. "arm_a_")
+    parent      : parent link to attach to (default "world")
+    xyz / rpy   : transform from parent to arm base
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="ur5e_webots"
+               params="name prefix parent:='world'
+                       xyz:='0 0 0' rpy:='0 0 0'">
+
+    <!-- ========== LINKS ========== -->
+
+    <!-- Base (attached to parent frame) -->
+    <link name="${prefix}base_link"/>
+
+    <joint name="${prefix}base_joint" type="fixed">
+      <parent link="${parent}"/>
+      <child  link="${prefix}base_link"/>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+    </joint>
+
+    <!-- base_link_inertia — split to allow visual/collision offset -->
+    <link name="${prefix}base_link_inertia">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 ${pi}"/>
+        <geometry><cylinder radius="0.065" length="0.0577"/></geometry>
+        <material name="grey"><color rgba="0.5 0.5 0.5 1"/></material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 ${pi}"/>
+        <geometry><cylinder radius="0.065" length="0.0577"/></geometry>
+      </collision>
+      <inertial>
+        <mass value="4.0"/>
+        <origin xyz="0 0 0"/>
+        <inertia ixx="0.00443" ixy="0" ixz="0"
+                 iyy="0.00443" iyz="0" izz="0.0072"/>
+      </inertial>
+    </link>
+
+    <joint name="${prefix}base_link_inertia_joint" type="fixed">
+      <parent link="${prefix}base_link"/>
+      <child  link="${prefix}base_link_inertia"/>
+      <origin xyz="0 0 0" rpy="0 0 ${pi}"/>
+    </joint>
+
+    <!-- Shoulder -->
+    <link name="${prefix}shoulder_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 ${pi}"/>
+        <geometry><cylinder radius="0.060" length="0.1333"/></geometry>
+        <material name="blue"><color rgba="0.0 0.47 0.75 1"/></material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 ${pi}"/>
+        <geometry><cylinder radius="0.060" length="0.1333"/></geometry>
+      </collision>
+      <inertial>
+        <mass value="3.761"/>
+        <origin xyz="0 0 0"/>
+        <inertia ixx="0.010267" ixy="0" ixz="0"
+                 iyy="0.010267" iyz="0" izz="0.00666"/>
+      </inertial>
+    </link>
+
+    <!-- Upper arm -->
+    <link name="${prefix}upper_arm_link">
+      <visual>
+        <origin xyz="0 0 0.2125" rpy="0 ${pi/2} 0"/>
+        <geometry><cylinder radius="0.054" length="0.4250"/></geometry>
+        <material name="blue"><color rgba="0.0 0.47 0.75 1"/></material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0.2125" rpy="0 ${pi/2} 0"/>
+        <geometry><cylinder radius="0.054" length="0.4250"/></geometry>
+      </collision>
+      <inertial>
+        <mass value="8.058"/>
+        <origin xyz="0 0 0.2125"/>
+        <inertia ixx="0.133" ixy="0" ixz="0"
+                 iyy="0.133" iyz="0" izz="0.0151"/>
+      </inertial>
+    </link>
+
+    <!-- Forearm -->
+    <link name="${prefix}forearm_link">
+      <visual>
+        <origin xyz="0 0 0.1965" rpy="0 ${pi/2} 0"/>
+        <geometry><cylinder radius="0.040" length="0.3920"/></geometry>
+        <material name="blue"><color rgba="0.0 0.47 0.75 1"/></material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0.1965" rpy="0 ${pi/2} 0"/>
+        <geometry><cylinder radius="0.040" length="0.3920"/></geometry>
+      </collision>
+      <inertial>
+        <mass value="2.846"/>
+        <origin xyz="0 0 0.1965"/>
+        <inertia ixx="0.0314" ixy="0" ixz="0"
+                 iyy="0.0314" iyz="0" izz="0.004095"/>
+      </inertial>
+    </link>
+
+    <!-- Wrist 1 -->
+    <link name="${prefix}wrist_1_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry><cylinder radius="0.033" length="0.0996"/></geometry>
+        <material name="grey"><color rgba="0.5 0.5 0.5 1"/></material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry><cylinder radius="0.033" length="0.0996"/></geometry>
+      </collision>
+      <inertial>
+        <mass value="1.37"/>
+        <origin xyz="0 0 0"/>
+        <inertia ixx="0.00193" ixy="0" ixz="0"
+                 iyy="0.00193" iyz="0" izz="0.001395"/>
+      </inertial>
+    </link>
+
+    <!-- Wrist 2 -->
+    <link name="${prefix}wrist_2_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry><cylinder radius="0.033" length="0.0996"/></geometry>
+        <material name="grey"><color rgba="0.5 0.5 0.5 1"/></material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry><cylinder radius="0.033" length="0.0996"/></geometry>
+      </collision>
+      <inertial>
+        <mass value="1.37"/>
+        <origin xyz="0 0 0"/>
+        <inertia ixx="0.00193" ixy="0" ixz="0"
+                 iyy="0.00193" iyz="0" izz="0.001395"/>
+      </inertial>
+    </link>
+
+    <!-- Wrist 3 (tool flange) -->
+    <link name="${prefix}wrist_3_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry><cylinder radius="0.033" length="0.0996"/></geometry>
+        <material name="grey"><color rgba="0.5 0.5 0.5 1"/></material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry><cylinder radius="0.033" length="0.0996"/></geometry>
+      </collision>
+      <inertial>
+        <mass value="0.1879"/>
+        <origin xyz="0 0 0"/>
+        <inertia ixx="0.000132" ixy="0" ixz="0"
+                 iyy="0.000132" iyz="0" izz="0.000132"/>
+      </inertial>
+    </link>
+
+    <!-- Tool/EE frame -->
+    <link name="${prefix}tool0"/>
+
+    <!-- ========== JOINTS ========== -->
+    <!-- UR5e DH-derived geometry:
+         d1=0.1625, a2=-0.4250, a3=-0.3922,
+         d4=0.1333, d5=0.0997, d6=0.0996 -->
+
+    <joint name="${prefix}shoulder_pan_joint" type="revolute">
+      <parent link="${prefix}base_link_inertia"/>
+      <child  link="${prefix}shoulder_link"/>
+      <origin xyz="0 0 0.1625" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="-6.2832" upper="6.2832"
+             effort="150.0" velocity="3.1416"/>
+      <dynamics damping="0.0" friction="0.0"/>
+    </joint>
+
+    <joint name="${prefix}shoulder_lift_joint" type="revolute">
+      <parent link="${prefix}shoulder_link"/>
+      <child  link="${prefix}upper_arm_link"/>
+      <origin xyz="0 0.1333 0" rpy="${pi/2} 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="-6.2832" upper="6.2832"
+             effort="150.0" velocity="3.1416"/>
+      <dynamics damping="0.0" friction="0.0"/>
+    </joint>
+
+    <joint name="${prefix}elbow_joint" type="revolute">
+      <parent link="${prefix}upper_arm_link"/>
+      <child  link="${prefix}forearm_link"/>
+      <origin xyz="0 -0.0997 0.4250" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="-3.1416" upper="3.1416"
+             effort="150.0" velocity="3.1416"/>
+      <dynamics damping="0.0" friction="0.0"/>
+    </joint>
+
+    <joint name="${prefix}wrist_1_joint" type="revolute">
+      <parent link="${prefix}forearm_link"/>
+      <child  link="${prefix}wrist_1_link"/>
+      <origin xyz="0 0 0.3922" rpy="${pi/2} 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="-6.2832" upper="6.2832"
+             effort="28.0" velocity="3.1416"/>
+      <dynamics damping="0.0" friction="0.0"/>
+    </joint>
+
+    <joint name="${prefix}wrist_2_joint" type="revolute">
+      <parent link="${prefix}wrist_1_link"/>
+      <child  link="${prefix}wrist_2_link"/>
+      <origin xyz="0 0.0996 0" rpy="-${pi/2} 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="-6.2832" upper="6.2832"
+             effort="28.0" velocity="3.1416"/>
+      <dynamics damping="0.0" friction="0.0"/>
+    </joint>
+
+    <joint name="${prefix}wrist_3_joint" type="revolute">
+      <parent link="${prefix}wrist_2_link"/>
+      <child  link="${prefix}wrist_3_link"/>
+      <origin xyz="0 0 0.0996" rpy="${pi/2} 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="-6.2832" upper="6.2832"
+             effort="28.0" velocity="3.1416"/>
+      <dynamics damping="0.0" friction="0.0"/>
+    </joint>
+
+    <joint name="${prefix}wrist_3_link-tool0_fixed_joint" type="fixed">
+      <parent link="${prefix}wrist_3_link"/>
+      <child  link="${prefix}tool0"/>
+      <origin xyz="0 0.0996 0" rpy="-${pi/2} ${pi} 0"/>
+    </joint>
+
+    <!-- ========== ROS 2 CONTROL ========== -->
+    <ros2_control name="${name}_system" type="system">
+      <hardware>
+        <plugin>webots_ros2_control::Ros2ControlSystem</plugin>
+      </hardware>
+
+      <joint name="${prefix}shoulder_pan_joint">
+        <command_interface name="position">
+          <param name="min">-6.2832</param>
+          <param name="max">6.2832</param>
+        </command_interface>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+        <state_interface name="velocity"/>
+      </joint>
+
+      <joint name="${prefix}shoulder_lift_joint">
+        <command_interface name="position">
+          <param name="min">-6.2832</param>
+          <param name="max">6.2832</param>
+        </command_interface>
+        <state_interface name="position">
+          <param name="initial_value">-1.5708</param>
+        </state_interface>
+        <state_interface name="velocity"/>
+      </joint>
+
+      <joint name="${prefix}elbow_joint">
+        <command_interface name="position">
+          <param name="min">-3.1416</param>
+          <param name="max">3.1416</param>
+        </command_interface>
+        <state_interface name="position">
+          <param name="initial_value">1.5708</param>
+        </state_interface>
+        <state_interface name="velocity"/>
+      </joint>
+
+      <joint name="${prefix}wrist_1_joint">
+        <command_interface name="position">
+          <param name="min">-6.2832</param>
+          <param name="max">6.2832</param>
+        </command_interface>
+        <state_interface name="position">
+          <param name="initial_value">-1.5708</param>
+        </state_interface>
+        <state_interface name="velocity"/>
+      </joint>
+
+      <joint name="${prefix}wrist_2_joint">
+        <command_interface name="position">
+          <param name="min">-6.2832</param>
+          <param name="max">6.2832</param>
+        </command_interface>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+        <state_interface name="velocity"/>
+      </joint>
+
+      <joint name="${prefix}wrist_3_joint">
+        <command_interface name="position">
+          <param name="min">-6.2832</param>
+          <param name="max">6.2832</param>
+        </command_interface>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+        <state_interface name="velocity"/>
+      </joint>
+
+    </ros2_control>
+
+  </xacro:macro>
+
+</robot>
+

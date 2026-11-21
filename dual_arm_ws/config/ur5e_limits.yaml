@@ -1,0 +1,79 @@
+# =============================================================================
+# ur5e_limits.yaml
+# UR5e joint limits and dynamic properties.
+# Source: Universal Robots UR5e Technical Specification v5.x
+#
+# Used by:
+#   - ik_solver_node.cpp  (Phase 3) — velocity/acceleration clamping
+#   - ros2_controllers.yaml         — effort/velocity limits
+# =============================================================================
+
+ur5e:
+  joints:
+    - name: shoulder_pan_joint
+      position_min:  -6.2832   # rad (-360°)
+      position_max:   6.2832   # rad (+360°)
+      velocity_max:   3.1416   # rad/s (180°/s)
+      acceleration_max: 10.472 # rad/s² (600°/s²)
+      effort_max:   150.0      # Nm
+
+    - name: shoulder_lift_joint
+      position_min:  -6.2832
+      position_max:   6.2832
+      velocity_max:   3.1416
+      acceleration_max: 10.472
+      effort_max:   150.0
+
+    - name: elbow_joint
+      position_min:  -3.1416   # rad (-180°) — physical hard stop
+      position_max:   3.1416
+      velocity_max:   3.1416
+      acceleration_max: 10.472
+      effort_max:   150.0
+
+    - name: wrist_1_joint
+      position_min:  -6.2832
+      position_max:   6.2832
+      velocity_max:   3.1416
+      acceleration_max: 10.472
+      effort_max:    28.0
+
+    - name: wrist_2_joint
+      position_min:  -6.2832
+      position_max:   6.2832
+      velocity_max:   3.1416
+      acceleration_max: 10.472
+      effort_max:    28.0
+
+    - name: wrist_3_joint
+      position_min:  -6.2832
+      position_max:   6.2832
+      velocity_max:   3.1416
+      acceleration_max: 10.472
+      effort_max:    28.0
+
+  kinematics:
+    # UR5e DH parameters
+    d1:   0.1625   # m — shoulder height
+    a2:  -0.4250   # m — upper arm length
+    a3:  -0.3922   # m — forearm length
+    d4:   0.1333   # m — wrist-1 offset
+    d5:   0.0997   # m — wrist-2 offset
+    d6:   0.0996   # m — tool offset
+
+    # Maximum reach (approx) — used for workspace feasibility checks
+    max_reach_m: 0.850
+
+  payload:
+    max_payload_kg: 5.0
+    rated_payload_kg: 5.0
+
+  control:
+    # ros2_control update rate (must match controller_manager update_rate)
+    control_loop_hz: 125
+    # Jacobian IK step size (Phase 3)
+    ik_step_size: 0.01    # metres per iteration
+    ik_max_iterations: 100
+    ik_position_tolerance: 0.001   # 1 mm
+    ik_orientation_tolerance: 0.01 # ~0.57°
+

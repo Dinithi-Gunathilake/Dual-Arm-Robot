@@ -1,0 +1,19 @@
+# =============================================================================
+# webots_params_arm_a.yaml
+# webots_ros2_driver parameters for Arm A (left UR5e).
+#
+# The 'robotName' must match the 'name' field in the .wbt world file.
+# The 'controllerUrl' tells webots_ros2_driver which process manages this robot.
+# =============================================================================
+
+arm_a:
+  ros__parameters:
+    robotName: "arm_a"
+    use_sim_time: true
+
+    # webots_ros2_control plugin configuration
+    ros2_control_config_file: "$(find dual_arm_description)/config/ros2_controllers.yaml"
+
+    # Publish the robot description under arm_a namespace
+    robot_description_topic: "/arm_a/robot_description"
+

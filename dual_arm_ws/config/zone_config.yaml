@@ -1,0 +1,37 @@
+# =============================================================================
+# zone_config.yaml  — Phase 4 handoff configuration
+# (Checked in now; consumed by task_delegator.py and handoff_manager.py)
+# =============================================================================
+
+handoff:
+  # Half-width of the hysteresis buffer zone (metres).
+  # Left arm owns: x < -delta
+  # Buffer (contested): -delta <= x <= +delta
+  # Right arm owns: x > +delta
+  delta: 0.10         # 10 cm buffer — tune based on arm reach overlap
+
+  # Minimum frames a target must remain in the new zone before handoff triggers.
+  # At 30 Hz detection rate: 15 frames = 0.5 seconds of dwell time.
+  hold_frames: 15
+
+  # Maximum reassignment penalty (seconds). Prevents churning mid-trajectory.
+  reassignment_penalty_s: 1.0
+
+zones:
+  left:
+    arm: "arm_a"
+    x_max: -0.10      # exclusive upper boundary (= -delta)
+
+  buffer:
+    x_min: -0.10
+    x_max:  0.10
+    # Robot in buffer: keep current arm assignment (hysteresis)
+
+  right:
+    arm: "arm_b"
+    x_min:  0.10      # exclusive lower boundary (= +delta)
+
+  # Y-axis workspace extents (arena is 2.0m × 2.0m)
+  y_min: -1.0
+  y_max:  1.0
+

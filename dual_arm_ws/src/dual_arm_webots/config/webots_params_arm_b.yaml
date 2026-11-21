@@ -1,0 +1,14 @@
+# =============================================================================
+# webots_params_arm_b.yaml
+# webots_ros2_driver parameters for Arm B (right UR5e).
+# =============================================================================
+
+arm_b:
+  ros__parameters:
+    robotName: "arm_b"
+    use_sim_time: true
+
+    ros2_control_config_file: "$(find dual_arm_description)/config/ros2_controllers.yaml"
+
+    robot_description_topic: "/arm_b/robot_description"
+

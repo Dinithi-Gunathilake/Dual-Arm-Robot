@@ -1,0 +1,278 @@
+#VRML_SIM R2023b utf8
+# =============================================================================
+# dual_arm_world.wbt — Webots R2023b
+#
+# Layout (top view, X-right, Z-up / Y-into screen in Webots NUE→ENU mapping):
+#
+#   Camera (overhead, 2.5m up)
+#          |
+#   [ARM_A]---[Workspace 1.5x1.5m]---[ARM_B]
+#    x=-0.75                          x=+0.75
+#
+# E-puck swarm (5 robots) starts scattered in workspace center.
+# All robot controllers = "<extern>" → driven by webots_ros2_driver.
+# =============================================================================
+
+WorldInfo {
+  info [
+    "Dual-Arm Cyber-Physical Observation and Tracking System"
+    "Two UR5e arms track an E-puck swarm using ArUco fiducial markers."
+    "ROS 2 Humble + webots_ros2 R2023b"
+  ]
+  title "Dual-Arm Cyber-Physical System"
+  basicTimeStep 8
+  defaultDamping Damping {
+    linear 0.5
+    angular 0.5
+  }
+  coordinateSystem "ENU"
+  randomSeed 42
+}
+
+Viewpoint {
+  fieldOfView 0.8
+  orientation -0.3827 -0.9239 0 1.5708
+  position 0 -3.5 2.5
+  near 0.1
+  follow "arm_a"
+  followSmoothness 0.5
+}
+
+# --- Lighting ---
+DirectionalLight {
+  ambientIntensity 0.5
+  direction 0.3 -0.8 -0.5
+  intensity 1.5
+  castShadows TRUE
+}
+
+DirectionalLight {
+  ambientIntensity 0.2
+  direction -0.3 -0.8 0.5
+  intensity 0.5
+  castShadows FALSE
+}
+
+# --- Background ---
+Background {
+  skyColor [
+    0.15 0.15 0.2
+    0.3  0.3  0.4
+    0.6  0.7  0.85
+  ]
+}
+
+# =============================================================================
+# ARENA / GROUND
+# A 2.0 × 2.0 m tiled arena representing the swarm workspace.
+# The arms are mounted OUTSIDE the arena boundary on pedestals.
+# =============================================================================
+RectangleArena {
+  translation 0 0 0
+  floorSize 2.0 2.0
+  floorTileSize 0.25 0.25
+  floorAppearance PBRAppearance {
+    baseColor 0.3 0.3 0.35
+    roughness 0.9
+    metalness 0.0
+  }
+  wallHeight 0.02
+  wallAppearance PBRAppearance {
+    baseColor 0.5 0.5 0.5
+    roughness 0.8
+  }
+}
+
+# =============================================================================
+# ARM A — LEFT PEDESTAL & UR5e
+# Mounted at x=-0.75, on a 0.6m tall pedestal
+# =============================================================================
+Solid {
+  translation -0.75 0 0
+  name "arm_a_pedestal"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.2 0.2 0.25
+        roughness 0.9
+        metalness 0.3
+      }
+      geometry Box {
+        size 0.2 0.2 0.6
+      }
+    }
+  ]
+  boundingObject Box {
+    size 0.2 0.2 0.6
+  }
+  physics Physics {
+    density -1
+    mass 20.0
+  }
+}
+
+UR5e {
+  translation -0.75 0 0.6
+  rotation 0 0 1 0
+  name "arm_a"
+  controller "<extern>"
+  supervisor TRUE
+  selfCollision FALSE
+  toolSlot [
+    # End-effector wrist camera for Arm A
+    Camera {
+      translation 0 0.1 0
+      rotation 1 0 0 1.5708
+      name "arm_a_wrist_camera"
+      width 320
+      height 240
+      fieldOfView 1.0472
+      near 0.01
+      far 2.0
+    }
+  ]
+}
+
+# =============================================================================
+# ARM B — RIGHT PEDESTAL & UR5e
+# Mounted at x=+0.75, rotated 180° to face workspace
+# =============================================================================
+Solid {
+  translation 0.75 0 0
+  name "arm_b_pedestal"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.2 0.2 0.25
+        roughness 0.9
+        metalness 0.3
+      }
+      geometry Box {
+        size 0.2 0.2 0.6
+      }
+    }
+  ]
+  boundingObject Box {
+    size 0.2 0.2 0.6
+  }
+  physics Physics {
+    density -1
+    mass 20.0
+  }
+}
+
+UR5e {
+  translation 0.75 0 0.6
+  rotation 0 0 1 3.14159
+  name "arm_b"
+  controller "<extern>"
+  supervisor TRUE
+  selfCollision FALSE
+  toolSlot [
+    # End-effector wrist camera for Arm B
+    Camera {
+      translation 0 0.1 0
+      rotation 1 0 0 1.5708
+      name "arm_b_wrist_camera"
+      width 320
+      height 240
+      fieldOfView 1.0472
+      near 0.01
+      far 2.0
+    }
+  ]
+}
+
+# =============================================================================
+# OVERHEAD GLOBAL CAMERA
+# Ceiling-mounted, looks straight down at the arena.
+# Resolution 1280×720 for reliable ArUco detection at ~2.5m height.
+# =============================================================================
+Camera {
+  translation 0 0 2.5
+  rotation 1 0 0 1.5708
+  name "overhead_camera"
+  width 1280
+  height 720
+  fieldOfView 1.3963
+  near 0.5
+  far 5.0
+}
+
+# =============================================================================
+# E-PUCK SWARM (5 robots)
+# Each robot carries an ArUco marker (IDs 0-4) modelled as a coloured label.
+# Controllers are "<extern>" — driven by webots_ros2_driver.
+# Initial positions spread across the workspace centre.
+# =============================================================================
+
+E-puck {
+  translation -0.3 -0.3 0
+  rotation 0 0 1 0.5236
+  name "epuck_0"
+  controller "<extern>"
+  supervisor TRUE
+  camera TRUE
+  cameraWidth 64
+  cameraHeight 64
+  emitter TRUE
+  receiver TRUE
+  customData "aruco_id:0"
+}
+
+E-puck {
+  translation  0.3 -0.2 0
+  rotation 0 0 1 1.0472
+  name "epuck_1"
+  controller "<extern>"
+  supervisor TRUE
+  camera TRUE
+  cameraWidth 64
+  cameraHeight 64
+  emitter TRUE
+  receiver TRUE
+  customData "aruco_id:1"
+}
+
+E-puck {
+  translation  0.0  0.3 0
+  rotation 0 0 1 2.0944
+  name "epuck_2"
+  controller "<extern>"
+  supervisor TRUE
+  camera TRUE
+  cameraWidth 64
+  cameraHeight 64
+  emitter TRUE
+  receiver TRUE
+  customData "aruco_id:2"
+}
+
+E-puck {
+  translation -0.2  0.2 0
+  rotation 0 0 1 3.1416
+  name "epuck_3"
+  controller "<extern>"
+  supervisor TRUE
+  camera TRUE
+  cameraWidth 64
+  cameraHeight 64
+  emitter TRUE
+  receiver TRUE
+  customData "aruco_id:3"
+}
+
+E-puck {
+  translation  0.1 -0.1 0
+  rotation 0 0 1 4.1888
+  name "epuck_4"
+  controller "<extern>"
+  supervisor TRUE
+  camera TRUE
+  cameraWidth 64
+  cameraHeight 64
+  emitter TRUE
+  receiver TRUE
+  customData "aruco_id:4"
+}
+

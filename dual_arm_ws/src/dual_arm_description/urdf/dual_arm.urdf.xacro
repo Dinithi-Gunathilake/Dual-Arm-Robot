@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  dual_arm.urdf.xacro
+  Top-level URDF for the full dual UR5e arm system.
+
+  Coordinate convention (Webots default NUE overridden to ENU for ROS):
+    - Arm A: left side, offset -0.75 m in X, z-up mount
+    - Arm B: right side, offset +0.75 m in X, rotated 180° about Z
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="dual_arm_system">
+
+  <xacro:arg name="use_fake_hardware" default="false"/>
+
+  <!-- Math constants -->
+  <xacro:property name="pi" value="3.14159265358979"/>
+
+  <!-- Include UR5e macro -->
+  <xacro:include filename="$(find dual_arm_description)/urdf/ur5e_webots_macro.urdf.xacro"/>
+
+  <!-- ===== WORLD FRAME ===== -->
+  <link name="world"/>
+
+  <!-- ===== ARM A — LEFT SIDE ===== -->
+  <!--
+    Mounted at x=-0.75m, elevated on a 0.6m pedestal.
+    Faces +X (into the workspace center).
+  -->
+  <xacro:ur5e_webots
+    name="arm_a"
+    prefix="arm_a_"
+    parent="world"
+    xyz="-0.75 0.0 0.6"
+    rpy="0.0 0.0 0.0"/>
+
+  <!-- ===== ARM B — RIGHT SIDE ===== -->
+  <!--
+    Mounted at x=+0.75m, elevated on a 0.6m pedestal.
+    Rotated 180° about Z to face -X (into the workspace center).
+  -->
+  <xacro:ur5e_webots
+    name="arm_b"
+    prefix="arm_b_"
+    parent="world"
+    xyz="0.75 0.0 0.6"
+    rpy="0.0 0.0 ${pi}"/>
+
+  <!-- ===== OVERHEAD CAMERA MOUNT ===== -->
+  <link name="overhead_camera_mount">
+    <visual>
+      <geometry><box size="0.05 0.05 0.03"/></geometry>
+      <material name="black"><color rgba="0.1 0.1 0.1 1"/></material>
+    </visual>
+  </link>
+
+  <joint name="world_to_overhead_camera_mount" type="fixed">
+    <parent link="world"/>
+    <child  link="overhead_camera_mount"/>
+    <!-- Directly above the workspace center at 2.5m height -->
+    <origin xyz="0.0 0.0 2.5" rpy="${pi} 0.0 0.0"/>
+  </joint>
+
+  <link name="overhead_camera_optical_frame"/>
+
+  <joint name="camera_mount_to_optical" type="fixed">
+    <parent link="overhead_camera_mount"/>
+    <child  link="overhead_camera_optical_frame"/>
+    <!-- ROS optical frame convention: x-right, y-down, z-forward -->
+    <origin xyz="0 0 0" rpy="-${pi/2} 0.0 -${pi/2}"/>
+  </joint>
+
+</robot>
+
