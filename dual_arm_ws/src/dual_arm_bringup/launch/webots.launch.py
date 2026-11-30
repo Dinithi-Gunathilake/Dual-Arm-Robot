@@ -47,11 +47,12 @@ def generate_launch_description():
         f.write(urdf_content)
 
     # -------------------------------------------------------------------------
-    # Webots Simulator
+    # Webots Simulator (ros2_supervisor=False so Webots opens dual_arm_world.wbt
+    # directly instead of a /tmp copy, preserving .wbproj overlay layouts)
     # -------------------------------------------------------------------------
     webots = WebotsLauncher(
         world=world_path,
-        ros2_supervisor=True,
+        ros2_supervisor=False,
         mode="realtime",
     )
 
@@ -112,20 +113,20 @@ def generate_launch_description():
         package="tf2_ros",
         executable="static_transform_publisher",
         name="arm_a_world_tf",
-        arguments=["--x", "-0.75", "--y", "0.0", "--z", "0.6",
+        arguments=["--x", "-1.05", "--y", "0.0", "--z", "0.0",
                    "--roll", "0.0", "--pitch", "0.0", "--yaw", "0.0",
                    "--frame-id", "world", "--child-frame-id", "arm_a_world"],
-        parameters=[{"use_sim_time": True}],
+        parameters=[{"use_sim_time": False}],
     )
 
     arm_b_tf = Node(
         package="tf2_ros",
         executable="static_transform_publisher",
         name="arm_b_world_tf",
-        arguments=["--x", "0.75", "--y", "0.0", "--z", "0.6",
+        arguments=["--x", "1.05", "--y", "0.0", "--z", "0.0",
                    "--roll", "0.0", "--pitch", "0.0", "--yaw", "3.141592653589793",
                    "--frame-id", "world", "--child-frame-id", "arm_b_world"],
-        parameters=[{"use_sim_time": True}],
+        parameters=[{"use_sim_time": False}],
     )
 
     # -------------------------------------------------------------------------
@@ -178,7 +179,6 @@ def generate_launch_description():
 
     return LaunchDescription([
         webots,
-        webots._supervisor,
         arm_a_driver,
         arm_b_driver,
         arm_a_rsp,

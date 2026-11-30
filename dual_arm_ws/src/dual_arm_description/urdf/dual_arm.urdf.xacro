@@ -21,26 +21,26 @@
 
   <!-- ===== ARM A — LEFT SIDE ===== -->
   <!--
-    Mounted at x=-0.75m, elevated on a 0.6m pedestal.
+    Mounted at x=-1.05m (outer left edge of the 2.0m bed), z=0.0m.
     Faces +X (into the workspace center).
   -->
   <xacro:ur5e_webots
     name="arm_a"
     prefix="arm_a_"
     parent="world"
-    xyz="-0.75 0.0 0.6"
+    xyz="-1.05 0.0 0.0"
     rpy="0.0 0.0 0.0"/>
 
   <!-- ===== ARM B — RIGHT SIDE ===== -->
   <!--
-    Mounted at x=+0.75m, elevated on a 0.6m pedestal.
+    Mounted at x=+1.05m (outer right edge of the 2.0m bed), z=0.0m.
     Rotated 180° about Z to face -X (into the workspace center).
   -->
   <xacro:ur5e_webots
     name="arm_b"
     prefix="arm_b_"
     parent="world"
-    xyz="0.75 0.0 0.6"
+    xyz="1.05 0.0 0.0"
     rpy="0.0 0.0 ${pi}"/>
 
   <!-- ===== OVERHEAD CAMERA MOUNT ===== -->
