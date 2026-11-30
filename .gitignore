@@ -1,0 +1,16 @@
+# ROS 2 build artifacts
+dual_arm_ws/build/
+dual_arm_ws/install/
+dual_arm_ws/log/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Webots PROTO cache
+.webots_cache/
+
+# OS
+.DS_Store
+Thumbs.db

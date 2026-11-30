@@ -9,7 +9,7 @@
 
 set -euo pipefail
 
-ROS_DISTRO="humble"
+ROS_DISTRO="jazzy"
 WEBOTS_VERSION="R2023b"
 
 echo "============================================================"

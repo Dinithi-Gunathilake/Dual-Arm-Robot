@@ -8,7 +8,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WS_ROOT="${SCRIPT_DIR}"
-ROS_DISTRO="humble"
+ROS_DISTRO="jazzy"
 
 echo "================================================"
 echo " Dual-Arm Workspace Build"

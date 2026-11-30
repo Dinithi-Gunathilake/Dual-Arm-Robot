@@ -265,8 +265,8 @@ dual_arm_ws/
 | Component | Version |
 |-----------|---------|
 | ROS 2 | Humble (LTS) |
-| Webots | R2023b |
-| webots_ros2 | 2023.1.4 |
+| Webots | R2025a |
+| webots_ros2 | Jazzy release |
 | MoveIt 2 | Humble branch |
 | OpenCV | 4.8.x |
 | FastAPI | 0.111.x |

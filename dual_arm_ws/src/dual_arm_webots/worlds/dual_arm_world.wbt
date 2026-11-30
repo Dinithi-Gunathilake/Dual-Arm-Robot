@@ -1,4 +1,10 @@
-#VRML_SIM R2023b utf8
+#VRML_SIM R2025a utf8
+
+# --- EXTERNPROTO declarations (required by Webots R2025a) ---
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/universal_robots/protos/UR5e.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/ThreadMetalPlate.proto"
 # =============================================================================
 # dual_arm_world.wbt — Webots R2023b
 #
@@ -185,18 +191,26 @@ UR5e {
 
 # =============================================================================
 # OVERHEAD GLOBAL CAMERA
-# Ceiling-mounted, looks straight down at the arena.
-# Resolution 1280×720 for reliable ArUco detection at ~2.5m height.
+# Must be inside a Robot/Supervisor node — Camera cannot be at top level.
+# Resolution 1280x720 for reliable ArUco detection at ~2.5m height.
+# webots_ros2_driver will expose image on /overhead_camera/image_raw
 # =============================================================================
-Camera {
+Robot {
   translation 0 0 2.5
   rotation 1 0 0 1.5708
-  name "overhead_camera"
-  width 1280
-  height 720
-  fieldOfView 1.3963
-  near 0.5
-  far 5.0
+  name "overhead_camera_robot"
+  controller "<extern>"
+  supervisor TRUE
+  children [
+    Camera {
+      name "overhead_camera"
+      width 1280
+      height 720
+      fieldOfView 1.3963
+      near 0.5
+      far 5.0
+    }
+  ]
 }
 
 # =============================================================================

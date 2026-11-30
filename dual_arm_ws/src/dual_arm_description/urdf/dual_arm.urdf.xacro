@@ -11,8 +11,7 @@
 
   <xacro:arg name="use_fake_hardware" default="false"/>
 
-  <!-- Math constants -->
-  <xacro:property name="pi" value="3.14159265358979"/>
+  <!-- xacro has 'pi' as a built-in constant in Jazzy — do NOT redefine it -->
 
   <!-- Include UR5e macro -->
   <xacro:include filename="$(find dual_arm_description)/urdf/ur5e_webots_macro.urdf.xacro"/>
