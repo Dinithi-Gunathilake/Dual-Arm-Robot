@@ -10,6 +10,7 @@ find_package(builtin_interfaces REQUIRED)
 rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/SwarmPose.msg"
   "msg/SwarmPoseArray.msg"
+  "action/TrackTarget.action"
   DEPENDENCIES std_msgs geometry_msgs builtin_interfaces
 )
 

@@ -18,8 +18,14 @@
     xyz="0 0 0"
     rpy="0 0 0"/>
 
-  <!-- Required by webots_ros2_driver to load ros2_control -->
+  <!-- Required by webots_ros2_driver to load ros2_control & wrist camera -->
   <webots>
+    <device reference="wrist_camera" type="Camera">
+      <ros>
+        <topicName>wrist_camera</topicName>
+        <alwaysOn>true</alwaysOn>
+      </ros>
+    </device>
     <plugin type="webots_ros2_control::Ros2Control" />
   </webots>
 

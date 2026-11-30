@@ -95,12 +95,12 @@ def generate_launch_description():
     # -------------------------------------------------------------------------
     # Phase 3 — Motion control (guarded by enable_control)
     # -------------------------------------------------------------------------
-    # motion_launch = IncludeLaunchDescription(
-    #     PythonLaunchDescriptionSource(
-    #         PathJoinSubstitution([pkg_bringup, "launch", "motion.launch.py"])
-    #     ),
-    #     condition=IfCondition(LaunchConfiguration("enable_control")),
-    # )
+    motion_launch = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            PathJoinSubstitution([pkg_bringup, "launch", "motion.launch.py"])
+        ),
+        condition=IfCondition(LaunchConfiguration("enable_control")),
+    )
 
     # -------------------------------------------------------------------------
     # Phase 4 — Orchestration
@@ -125,8 +125,9 @@ def generate_launch_description():
             webots_launch,
             # Phase 2
             vision_launch,
-            # Phase 3+ (uncomment as phases complete)
-            # motion_launch,
+            # Phase 3
+            motion_launch,
+            # Phase 4+ (uncomment as phases complete)
             # orchestration_launch,
         ]
     )

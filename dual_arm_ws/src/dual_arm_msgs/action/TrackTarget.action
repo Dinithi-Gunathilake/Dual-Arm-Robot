@@ -1,0 +1,13 @@
+# Goal: desired end-effector pose in world frame
+geometry_msgs/Pose target_pose
+float32 duration_sec
+---
+# Result
+bool success
+string message
+float64 final_position_error_m
+---
+# Feedback
+float64 current_position_error_m
+float32 progress
+
