@@ -199,7 +199,7 @@ Robot {
   translation 0 0 2.5
   rotation 1 0 0 1.5708
   name "overhead_camera_robot"
-  controller "<extern>"
+  controller "<none>"
   supervisor TRUE
   children [
     Camera {
@@ -215,22 +215,18 @@ Robot {
 
 # =============================================================================
 # E-PUCK SWARM (5 robots)
-# Each robot carries an ArUco marker (IDs 0-4) modelled as a coloured label.
+# Each robot carries an ArUco marker (IDs 0-4).
+# camera/emitter/receiver are removed — R2025a E-puck PROTO no longer
+# exposes them as top-level fields (they are built-in).
 # Controllers are "<extern>" — driven by webots_ros2_driver.
-# Initial positions spread across the workspace centre.
 # =============================================================================
 
 E-puck {
   translation -0.3 -0.3 0
   rotation 0 0 1 0.5236
   name "epuck_0"
-  controller "<extern>"
+  controller "<none>"
   supervisor TRUE
-  camera TRUE
-  cameraWidth 64
-  cameraHeight 64
-  emitter TRUE
-  receiver TRUE
   customData "aruco_id:0"
 }
 
@@ -238,13 +234,8 @@ E-puck {
   translation  0.3 -0.2 0
   rotation 0 0 1 1.0472
   name "epuck_1"
-  controller "<extern>"
+  controller "<none>"
   supervisor TRUE
-  camera TRUE
-  cameraWidth 64
-  cameraHeight 64
-  emitter TRUE
-  receiver TRUE
   customData "aruco_id:1"
 }
 
@@ -252,13 +243,8 @@ E-puck {
   translation  0.0  0.3 0
   rotation 0 0 1 2.0944
   name "epuck_2"
-  controller "<extern>"
+  controller "<none>"
   supervisor TRUE
-  camera TRUE
-  cameraWidth 64
-  cameraHeight 64
-  emitter TRUE
-  receiver TRUE
   customData "aruco_id:2"
 }
 
@@ -266,13 +252,8 @@ E-puck {
   translation -0.2  0.2 0
   rotation 0 0 1 3.1416
   name "epuck_3"
-  controller "<extern>"
+  controller "<none>"
   supervisor TRUE
-  camera TRUE
-  cameraWidth 64
-  cameraHeight 64
-  emitter TRUE
-  receiver TRUE
   customData "aruco_id:3"
 }
 
@@ -280,13 +261,8 @@ E-puck {
   translation  0.1 -0.1 0
   rotation 0 0 1 4.1888
   name "epuck_4"
-  controller "<extern>"
+  controller "<none>"
   supervisor TRUE
-  camera TRUE
-  cameraWidth 64
-  cameraHeight 64
-  emitter TRUE
-  receiver TRUE
   customData "aruco_id:4"
 }
 

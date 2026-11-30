@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  single_ur5e.urdf.xacro
+  Single UR5e URDF for webots_ros2_driver (one instance per arm namespace).
+  Joint names match Webots UR5e.proto (no prefix) so Ros2ControlSystem
+  binds directly to Webots motor/sensor devices.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ur5e">
+
+  <xacro:include filename="$(find dual_arm_description)/urdf/ur5e_webots_macro.urdf.xacro"/>
+
+  <link name="world"/>
+
+  <xacro:ur5e_webots
+    name="ur5e"
+    prefix=""
+    parent="world"
+    xyz="0 0 0"
+    rpy="0 0 0"/>
+
+  <!-- Required by webots_ros2_driver to load ros2_control -->
+  <webots>
+    <plugin type="webots_ros2_control::Ros2Control" />
+  </webots>
+
+</robot>
+
