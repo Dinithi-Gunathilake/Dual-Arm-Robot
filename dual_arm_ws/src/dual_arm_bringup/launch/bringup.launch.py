@@ -84,14 +84,13 @@ def generate_launch_description():
 
     # -------------------------------------------------------------------------
     # Phase 2 — Vision pipeline (guarded by enable_vision)
-    # Uncomment when dual_arm_vision package is built (Phase 2).
     # -------------------------------------------------------------------------
-    # vision_launch = IncludeLaunchDescription(
-    #     PythonLaunchDescriptionSource(
-    #         PathJoinSubstitution([pkg_bringup, "launch", "vision.launch.py"])
-    #     ),
-    #     condition=IfCondition(LaunchConfiguration("enable_vision")),
-    # )
+    vision_launch = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            PathJoinSubstitution([pkg_bringup, "launch", "vision.launch.py"])
+        ),
+        condition=IfCondition(LaunchConfiguration("enable_vision")),
+    )
 
     # -------------------------------------------------------------------------
     # Phase 3 — Motion control (guarded by enable_control)
@@ -124,8 +123,9 @@ def generate_launch_description():
             # Phase 1
             LogInfo(msg="[bringup] Starting Phase 1: Webots simulation..."),
             webots_launch,
-            # Phase 2+ (uncomment as phases complete)
-            # vision_launch,
+            # Phase 2
+            vision_launch,
+            # Phase 3+ (uncomment as phases complete)
             # motion_launch,
             # orchestration_launch,
         ]

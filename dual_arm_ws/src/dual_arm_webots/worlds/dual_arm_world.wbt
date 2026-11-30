@@ -141,18 +141,48 @@ UR5e {
 
 # =============================================================================
 # OVERHEAD GLOBAL CAMERA
-# Must be inside a Robot/Supervisor node — Camera cannot be at top level.
-# Resolution 1280x720 for reliable ArUco detection at ~2.5m height.
-# webots_ros2_driver will expose image on /overhead_camera/image_raw
+# Looks straight down (-Z) at the 2x2m arena from z = 2.5m.
+# Rotation (-0.57735, 0.57735, 0.57735, 2.0944) aligns +u -> +X_world, +v -> -Y_world.
 # =============================================================================
 Robot {
   translation 0 0 2.5
-  rotation 1 0 0 1.5708
+  rotation -0.57735 0.57735 0.57735 2.0944
   name "overhead_camera_robot"
-  controller "<none>"
+  controller "<extern>"
   supervisor TRUE
   children [
+    # Physical camera housing (dark anodized body)
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.12 0.12 0.14
+        roughness 0.4
+        metalness 0.7
+      }
+      geometry Box {
+        size 0.10 0.08 0.08
+      }
+    }
+    # Physical camera lens barrel pointing along local +X (down toward arena)
+    Pose {
+      translation 0.065 0 0
+      rotation 0 1 0 1.5708
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.05 0.05 0.06
+            roughness 0.2
+            metalness 0.8
+          }
+          geometry Cylinder {
+            height 0.03
+            radius 0.028
+          }
+        }
+      ]
+    }
+    # Camera sensor placed just in front of the lens so housing never occludes view
     Camera {
+      translation 0.085 0 0
       name "overhead_camera"
       width 1280
       height 720
@@ -165,10 +195,7 @@ Robot {
 
 # =============================================================================
 # E-PUCK SWARM (5 robots)
-# Each robot carries an ArUco marker (IDs 0-4).
-# camera/emitter/receiver are removed — R2025a E-puck PROTO no longer
-# exposes them as top-level fields (they are built-in).
-# Controllers are "<extern>" — driven by webots_ros2_driver.
+# Each robot carries a DICT_4X4_50 ArUco marker (IDs 0-4) on its top turret.
 # =============================================================================
 
 E-puck {
@@ -178,6 +205,23 @@ E-puck {
   controller "<none>"
   supervisor TRUE
   customData "aruco_id:0"
+  turretSlot [
+    Solid {
+      translation 0 0 0.055
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [ "textures/aruco_0.png" ]
+            }
+            roughness 1.0
+            metalness 0.0
+          }
+          geometry Box { size 0.08 0.08 0.002 }
+        }
+      ]
+    }
+  ]
 }
 
 E-puck {
@@ -187,6 +231,23 @@ E-puck {
   controller "<none>"
   supervisor TRUE
   customData "aruco_id:1"
+  turretSlot [
+    Solid {
+      translation 0 0 0.055
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [ "textures/aruco_1.png" ]
+            }
+            roughness 1.0
+            metalness 0.0
+          }
+          geometry Box { size 0.08 0.08 0.002 }
+        }
+      ]
+    }
+  ]
 }
 
 E-puck {
@@ -196,6 +257,23 @@ E-puck {
   controller "<none>"
   supervisor TRUE
   customData "aruco_id:2"
+  turretSlot [
+    Solid {
+      translation 0 0 0.055
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [ "textures/aruco_2.png" ]
+            }
+            roughness 1.0
+            metalness 0.0
+          }
+          geometry Box { size 0.08 0.08 0.002 }
+        }
+      ]
+    }
+  ]
 }
 
 E-puck {
@@ -205,6 +283,23 @@ E-puck {
   controller "<none>"
   supervisor TRUE
   customData "aruco_id:3"
+  turretSlot [
+    Solid {
+      translation 0 0 0.055
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [ "textures/aruco_3.png" ]
+            }
+            roughness 1.0
+            metalness 0.0
+          }
+          geometry Box { size 0.08 0.08 0.002 }
+        }
+      ]
+    }
+  ]
 }
 
 E-puck {
@@ -214,5 +309,22 @@ E-puck {
   controller "<none>"
   supervisor TRUE
   customData "aruco_id:4"
+  turretSlot [
+    Solid {
+      translation 0 0 0.055
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [ "textures/aruco_4.png" ]
+            }
+            roughness 1.0
+            metalness 0.0
+          }
+          geometry Box { size 0.08 0.08 0.002 }
+        }
+      ]
+    }
+  ]
 }
 
